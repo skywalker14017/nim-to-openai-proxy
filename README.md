@@ -1,6 +1,9 @@
 ### Announcement 
 Due to personal health reasons, Jontte (original owner) will no longer be able to maintain this project. I'll try to maintain this for the time being!
 
+### Announcement 2
+I’m taking a temporary break from the proxy to focus on other projects. For people wishing to maintain this, please do PRs! I’ll check every once in a while.
+
 ### If you forked before June 7, 2026, please pull the latest version — previous versions had an auth bypass and startup DDoS vulnerability.
 
 ### Reasoning officially works! Every model (that supports reasoning) works. To use reasoning, use the [optional environmental variables](#optional-environment-variables) section!
