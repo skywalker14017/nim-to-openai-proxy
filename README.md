@@ -45,8 +45,6 @@ Node.js 24+, a NVAPI/Nim API key, a deployment platform (though if you follow th
 
 ### Filter Guide
 
-### Filter Guide
-
 | If your use-case involves... | Avoid | Use instead |
 |---|---|---|
 | Dark themes, violence, mature content | `qwen4`, `gpt-4o`, `glm-flash`, `m3.1`, `kimi` | `gpt-4-turbo`, `gpt-4`, `gpt-3.5`, `gpt-3.5o` |
