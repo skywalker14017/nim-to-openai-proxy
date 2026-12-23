@@ -2,7 +2,7 @@
 Due to personal health reasons, Jontte (original owner) will no longer be able to maintain this project. I'll try to maintain this for the time being!
 
 ### Announcement 2
-I’m taking a temporary break from the proxy to focus on other projects. For people wishing to maintain this, please do PRs! I’ll check every once in a while.
+You may get Error 410 a lot while using this, I currently do not know why and am investigating. If you find out why, please tell me!
 
 ### If you forked before June 7, 2026, please pull the latest version — previous versions had an auth bypass and startup DDoS vulnerability.
 
@@ -29,49 +29,46 @@ Node.js 24+, a NVAPI/Nim API key, a deployment platform (though if you follow th
 
 | Alias | Backend Model | Best For | Speed | Filters |
 |---|---|---|---|---|
-| `gpt-3.5-turbo` | `nvidia/nemotron-3-super-120b-a12b` | Lightweight tasks | Fast | Low |
-| `gpt-4` | `nvidia/nemotron-3-ultra-550b-a55b` | Immersive RP | Fast | Low |
-| `gpt-3.5` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | Nvidia nano fallback | Fast | Low |
-| `gpt-4-turbo` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Deep, immersive RP & coding | Slow | Medium-High |
-| `claude-3-opus` | `google/diffusiongemma-26b-a4b-it` | Alternative to Chinese models | Extremely fast | Low-Medium |
-| `claude-3-sonnet` | `openai/gpt-oss-20b` | Fast, distinct voice | Fast | Low-Medium |
-| `gemini-pro` | `nvidia/llama-3.1-nemotron-70b-instruct` | Daily driver, low latency | Fast | Low |
-| `gemini-turbo` | `nvidia/llama3-chatqa-1.5-70b` | Fast general purpose | Fast | Low-Medium |
-| `gpt-3.5o` | `nvidia/nemotron-3.5-lightning-30b-a3b` | General chat, fast lightweight tasks | Very Fast | Low-Medium |
-| `gpt-4-flash` | `deepseek-ai/deepseek-v4.1-flash` | Fast, non-edgy RP | Fast | High |
-| `gpt-4o` | `stepfun-ai/step-5-preview` | Coding | Slow | High |
-| `mistral` | `mistralai/mistral-large-2-instruct` | Best quality, unfiltered | Slow | Low |
-| `mistral-turbo` | `nv-mistralai/mistral-nemo-12b-instruct` | Fast fallback | Very Fast | Low |
-| `mistral-pro` | `mistralai/mistral-7b-instruct-v0.3` | Lightweight scenes | Very Fast | Low |
-| `mistral-fast` | `nvidia/mistral-nemo-minitron-8b-8k-instruct` | Fast, compact Mistral | Very Fast | Low |
-| `mistral-large` | `mistralai/mistral-large-4-1t-a52b` | Best quality Mistral | Slow | Low |
-| `google-light` | `google/gemma-4-31b-it` | Short scenes, fast | Fast | Low-Medium |
-| `google-lighter` | `poolside/laguna-xs-2.1` | Coding | Fast | Unknown (to me) |
-| `google-lightest` | `meta/muse-glimmer-30b` | Coding & Agentic work | Fast | Unknown (to me) |
-| `glm-flash` | `z-ai/glm-5.3-flash` | Fast Chinese model | Fast | Unknown (to me) |
-| `m3.1` | `minimaxai/minimax-m3.1-flash` | Experimental | Medium-High | Unknown (to me) |
-| `kimi` | `moonshotai/kimi-k3.1-pro` | Deep reasoning | Slow | Unknown (to me) | (it doesn’t work for now, don’t bother using this as NVIDIA hasn’t enabled API access.)
+| `gpt-4-turbo` | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Deep reasoning, coding, multimodal tasks & immersive RP | Fast | Low |
+| `gpt-4` | `nvidia/nemotron-3-ultra-550b-a55b` | Complex reasoning, planning, coding & long-context tasks | Medium | Low |
+| `gpt-3.5` | `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` | Multimodal reasoning & lightweight fallback | Fast | Low |
+| `gpt-3.5o` | `nvidia/nemotron-3.5-lightning-30b-a3b` | General chat & fast lightweight tasks | Very Fast | Low |
+| `inkling-mini` | `thinkingmachines/inkling-2-mini` | Lightweight multimodal general-purpose chat | Fast | Unknown (to me) |
+| `inkling-small` | `thinkingmachines/inkling-2-small` | Multimodal general-purpose chat | Medium | Unknown (to me) |
+| `qwen4` | `qwen/qwen4-35b-a3b` | Reasoning, coding, visual understanding & agentic tasks | Medium | High |
+| `laguna` | `poolside/laguna-xs-2.1` | Coding, terminal tasks & long-horizon agents | Slow | Unknown (to me) |
+| `bolt` | `nvidia/nemotron-3.5-bolt-e4b` | Lightweight reasoning, tool calling & agentic chat | Very Fast | Unknown (to me) |
+| `gpt-4o` | `stepfun-ai/step-5-preview` | Coding, reasoning & complex tasks | Slow | High |
+| `glm-flash` | `z-ai/glm-5.3-flash` | Fast general-purpose reasoning & chat | Slow | Medium-High |
+| `m3.1` | `minimaxai/minimax-m3.1-flash` | Coding, computer use & agentic workflows | Slow | High |
+| `kimi` | `moonshotai/kimi-k3.1-pro` | Deep reasoning, agentic coding & long-context tasks | Slow | High |
+
+### Filter Guide
 
 ### Filter Guide
 
 | If your use-case involves... | Avoid | Use instead |
 |---|---|---|
-| Dark themes, violence, mature content | `gpt-4-flash`, `gpt-4-turbo` (They have high filters due to being based in China) | `mistral`, `gemini-pro`, `claude-3-opus` |
-| Fast responses needed | `gpt-4o`, `gpt-4-turbo` | `gemini-pro`, `mistral-turbo`, `gpt-3.5o` |
-| Long context / memory | Anything under 30B | `gpt-4-turbo`, `mistral`, `gpt-4` |
-| Testing / very fast replies | — | `google-lightest`, `gpt-3.5o` |
-| Coding / Long horizon work | — | `gpt-4-turbo`, `gpt-4o` |
+| Dark themes, violence, mature content | `qwen4`, `gpt-4o`, `glm-flash`, `m3.1`, `kimi` | `gpt-4-turbo`, `gpt-4`, `gpt-3.5`, `gpt-3.5o` |
+| Fast responses needed | `gpt-4o`, `glm-flash`, `m3.1`, `kimi`, `laguna` | `gpt-3.5o`, `bolt`, `gpt-3.5`, `inkling-mini` |
+| Testing / very fast replies | — | `bolt`, `gpt-3.5o`, `inkling-mini` |
+| Coding / Long horizon work | — | `laguna`, `gpt-4o`, `m3.1`, `kimi`, `qwen4` |
+
 
 ### Fallback Chain
 
-If your requested model fails, the proxy automatically tries:
-1. Requested model
-2. `google/diffusiongemma-26b-a4b-it`
-3. `google/gemma-4-31b-it`
-4. `mistralai/mistral-nemotron`
-5. `nvidia/nemotron-3-super-120b-a12b`
+If the primary model is unavailable or temporarily rate-limited, the proxy automatically attempts the following models in order:
 
-All fallbacks are non-Chinese-hosted to avoid filter interruption mid-scene. These can be changed, but i found that these four work best as fallbacks.
+1. `nvidia/nemotron-3.5-super-vl-120b-a12b` - Nemotron Super VL 120B
+2. `nvidia/nemotron-3-ultra-550b-a55b` - Nemotron Ultra 550B
+3. `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` - Nemotron Nano Omni 30B
+4. `thinkingmachines/inkling-2-mini` - Inkling 2 Mini
+5. `thinkingmachines/inkling-2-small` - Inkling 2 Small
+6. `qwen/qwen4-35b-a3b` - Qwen 4 35B (chinese, may have filters)
+
+The proxy skips models currently in cooldown and continues through the chain until a model successfully responds. If all fallback models fail, the request returns an error.
+
+All fallbacks are non-Chinese-hosted aside from Qwen to avoid filter interruption mid-scene. These can be changed, but i found that these four work best as fallbacks.
 
 ### Auth Guide
 I added auth middleware that wasn't present in the code I built upon. It uses an env var in your deployment. Use any secure string of 32+ characters, or generate one by hashing your NVAPI key. I recommend using an online hash tool or command to make a hash of your NVAPI key since the key is already complex as is, and a hash makes it more secure as it cannot be realistically reversed back to the NVAPI key. The first 32 characters of the hash are enough.
@@ -109,11 +106,14 @@ Set to `false` or remove to disable. Changes apply without redeploying.
 
 | Problem | Likely Cause | Fix |
 |---|---|---|
-| "All models failed" error | NIM API key invalid or expired | Regenerate key at build.nvidia.com |
-| Very slow responses | Using `gpt-4o`, `gpt-4-turbo`, or other Chinese-hosted models during peak hours | Switch to `gemini-pro`, `mistral-turbo`, `claude-3-opus`, or `gpt-3.5o` |
-| Filter interrupts RP | Using Chinese-hosted model for mature content | Use `mistral`, `gemini-pro`, or `claude-3-opus` |
-| 404 on `/v1/chat/completions` | Auth mismatch | Verify `CLIENT_AUTH_KEY` matches between Railway and client |
-| "Failed to fetch (unk)" / "A network error occurred" | JanitorAI cached old proxy config after changing URL or model | **Reload the page** — changes don't apply until refresh |
+| "All models failed" error | NIM API key invalid, expired, or all available models failed | Regenerate your key at [build.nvidia.com](https://build.nvidia.com/) and check model availability |
+| Very slow responses | Using larger models such as `gpt-4-turbo`, `gpt-4`, `gpt-4o`, `laguna`, or `kimi` | Switch to `bolt`, `gpt-3.5o`, or `inkling-mini` |
+| Filter interrupts RP | Using models with stricter filters, such as `qwen4`, `gpt-4o`, `glm-flash`, `m3.1`, or `kimi` | Switch to a model marked Low filters, such as `gpt-4-turbo`, `gpt-4`, `gpt-3.5`, or `gpt-3.5o` |
+| Model returns 404 | Model ID is unavailable, deprecated, or incorrectly mapped | Check the [NVIDIA NIM catalog](https://build.nvidia.com/) and update `MODEL_MAPPING` |
+| Model returns 403 or 429 | Provider restrictions, rate limits, or temporary endpoint cooldown | Allow the fallback chain to run or try again later |
+| 404 on `/v1/chat/completions` | Auth mismatch or incorrect endpoint URL | Verify `CLIENT_AUTH_KEY` matches between your proxy deployment and client |
+| "Failed to fetch (unk)" / "A network error occurred" | JanitorAI cached an old proxy configuration after changing the URL or model | **Reload the page** so the updated configuration takes effect |
+| Fallback model fails | Fallback model is unavailable or temporarily rate-limited | Check the NIM catalog and verify that the fallback model IDs are still available |
 
 
 ## Contributing
