@@ -106,7 +106,7 @@ const FALLBACK_MODELS = [
   'nvidia/nemotron-3-ultra-550b-a55b',
   'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
   'thinkingmachines/inkling-2-mini',
-  'qwen/qwen4-35b-a3b
+  'qwen/qwen4-35b-a3b'
 ];
 // ─── Middleware ─────────────────────────────────────────────────────────
 
